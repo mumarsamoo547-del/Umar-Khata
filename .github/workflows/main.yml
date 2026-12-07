@@ -1,5 +1,6 @@
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-        with:       
+        with:         
+          packages: 'platform-tools'      
           packages: 'platform-tools'
           packages: 'platform-tools'
