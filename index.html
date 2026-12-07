@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمر کھاتہ</title>
+<style>
+body{font-family:Arial;background:#eef5ed;margin:0;color:#17452b}
+header{background:#14532d;color:white;padding:25px}
+main{padding:15px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:15px}
+button{background:#166534;color:white;border:0;padding:12px;border-radius:9px;margin:4px}
+input,select{width:95%;padding:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>🌾 عمر کھاتہ</h1><p>Umar Khata</p></header>
+<main>
+<div class="card">
+<h3>کل آمدنی: <span id="income">0</span> روپے</h3>
+<h3>کل اخراجات: <span id="expense">0</span> روپے</h3>
+<h3>منافع: <span id="profit">0</span> روپے</h3>
+</div>
+<div class="card">
+<h3>نیا حساب</h3>
+<select id="type"><option value="income">آمدنی</option><option value="expense">اخراجات</option></select>
+<input id="name" placeholder="فصل یا تفصیل">
+<input id="amount" type="number" placeholder="رقم روپے میں">
+<button onclick="add()">محفوظ کریں</button>
+</div>
+<div class="card">
+<h3>ریکارڈ</h3><ul id="records"></ul>
+</div>
+</main>
+<script>
+let data=JSON.parse(localStorage.getItem("umar")||"[]");
+function add(){
+let name=document.getElementById("name").value.trim();
+let amount=Number(document.getElementById("amount").value);
+if(!name||amount<=0){alert("تفصیل اور رقم درج کریں");return}
+data.push({name,amount,type:document.getElementById("type").value});
+localStorage.setItem("umar",JSON.stringify(data));
+document.getElementById("name").value="";
+document.getElementById("amount").value="";
+render();
+}
+function render(){
+let i=data.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+let e=data.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+document.getElementById("income").textContent=i;
+document.getElementById("expense").textContent=e;
+document.getElementById("profit").textContent=i-e;
+document.getElementById("records").innerHTML=data.map(x=>"<li>"+x.name+" — "+x.amount+" روپے ("+(x.type==="income"?"آمدنی":"خرچ")+")</li>").join("");
+}
+render();
+</script>
+</body>
+</html>
